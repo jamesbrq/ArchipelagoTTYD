@@ -6,8 +6,7 @@ from worlds.generic.Rules import add_rule, add_item_rule, forbid_items_for_playe
 from . import StateLogic, location_table, EnemyRandomizer
 from .Boss import parse_json_bosses
 from .Options import Goal, PitItems, BossRandomizer
-from .Data import stars, pit_exclusive_tattle_stars_required, location_to_unit, dazzle_location_names, dazzle_counts, \
-    limited_tags, limited_tag_items
+from .Data import stars, location_to_unit, dazzle_location_names, dazzle_counts, limited_tags, limited_tag_items
 from .Locations import get_location_ids, get_locations_by_tags, location_id_to_name, locationName_to_data
 from .Options import PalaceSkip
 
@@ -81,8 +80,7 @@ def set_tattle_rules(world: "TTYDWorld"):
                          or location_id_to_name[loc] in world.vanilla_logic_locations]
             if len(locations) == 0:
                 continue
-            pit_exclusive_names = {name for names in pit_exclusive_tattle_stars_required.values() for name in names}
-            if world.options.pit_items != PitItems.option_all and location_name not in pit_exclusive_names:
+            if world.options.pit_items != PitItems.option_all:
                 non_pit = [loc for loc in locations if loc not in get_location_ids(get_locations_by_tags("pit_floor"))]
                 if non_pit:
                     locations = non_pit

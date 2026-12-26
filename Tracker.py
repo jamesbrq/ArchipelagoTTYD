@@ -31,11 +31,11 @@ tracker.bin layout:
   Node (16B): char prefix[7] NUL-padded, u8 gateRegion, u8 dispCount,
               u8 disp[6], u8 pad
 """
-import json
 import pkgutil
 import struct
 import typing
 
+import json
 from .Data import location_gsw_info, location_to_unit, star_locations, GSWType
 from .Locations import all_locations
 from .Options import StarShuffle, EnemyRandomizer, BossRandomizer, Goal, PalaceSkip
@@ -293,7 +293,6 @@ class TrackerCompiler:
     def location_rules(self) -> dict:
         from .Rules import get_tattle_rules_dict, get_random_enemy_tattle_rules_dict
         from .Locations import location_id_to_name, get_locations_by_tags, get_location_ids
-        from .Data import pit_exclusive_tattle_stars_required
         from .Options import PitItems
 
         world = self.world
@@ -327,7 +326,6 @@ class TrackerCompiler:
             tattle_dict = (get_random_enemy_tattle_rules_dict(world) if dynamic
                            else get_tattle_rules_dict())
             pit_ids = set(get_location_ids(get_locations_by_tags("pit_floor")))
-            pit_names = {n for names in pit_exclusive_tattle_stars_required.values() for n in names}
             for loc_name, gate_ids in tattle_dict.items():
                 if loc_name in world.disabled_locations or loc_name not in self.loc_idx:
                     continue
@@ -343,7 +341,7 @@ class TrackerCompiler:
                     ids = [i for i in gate_ids if location_id_to_name[i] not in world.disabled_locations]
                     if not ids:
                         continue
-                    if world.options.pit_items != PitItems.option_all and loc_name not in pit_names:
+                    if world.options.pit_items != PitItems.option_all:
                         non_pit = [i for i in ids if i not in pit_ids]
                         if non_pit:
                             ids = non_pit
